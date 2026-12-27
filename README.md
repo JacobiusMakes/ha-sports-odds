@@ -10,10 +10,16 @@ Prices come from [ParlayAPI](https://parlay-api.com/?utm_source=homeassistant&ut
 
 ## Install
 
-1. In [HACS](https://hacs.xyz), open the menu at the top right, choose **Custom repositories**, add `https://github.com/JacobiusMakes/ha-sports-odds` with the type **Integration**, and download **Sports Odds (ParlayAPI)**.
+1. Open the repository in [HACS](https://hacs.xyz) with this button and download it:
+
+   [![Open in HACS](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=JacobiusMakes&repository=ha-sports-odds&category=integration)
+
+   Or by hand: in the HACS menu at the top right choose **Custom repositories**, add `https://github.com/JacobiusMakes/ha-sports-odds` with the type **Integration**, and download **Sports Odds (ParlayAPI)**.
 2. Restart Home Assistant.
 3. Get a [free key](https://parlay-api.com/signup?utm_source=homeassistant&utm_medium=readme&utm_campaign=ha_sports_odds): 1,000 credits a month, no card.
 4. Go to **Settings > Devices & services > Add integration**, search for **Sports Odds**, paste the key, and pick a league and your teams.
+
+   [![Add integration](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=parlayapi_odds)
 
 Without HACS: copy `custom_components/parlayapi_odds` into the `custom_components` folder of your configuration, then continue with step 2.
 
