@@ -1,0 +1,13 @@
+{
+  "entity": {
+    "sensor": {
+      "next_game": { "default": "mdi:calendar-clock" },
+      "opponent": { "default": "mdi:account-group" },
+      "spread": { "default": "mdi:plus-minus-variant" },
+      "total": { "default": "mdi:scoreboard-outline" },
+      "moneyline": { "default": "mdi:cash" },
+      "win_chance": { "default": "mdi:percent-outline" },
+      "credits_left": { "default": "mdi:counter" }
+    }
+  }
+}

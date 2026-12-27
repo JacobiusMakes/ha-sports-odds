@@ -1,0 +1,82 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connect ParlayAPI",
+        "description": "Prices come from ParlayAPI. A [free key]({signup_url}) has 1,000 credits a month and needs no card.",
+        "data": { "api_key": "API key" },
+        "data_description": { "api_key": "The key from your ParlayAPI dashboard. Checking it costs no credits." }
+      },
+      "league": {
+        "title": "Choose a league",
+        "data": { "sport": "League" },
+        "data_description": { "sport": "Add the integration again for another league. The key is asked for only once." }
+      },
+      "teams": {
+        "title": "{league}: your teams",
+        "description": "One update of the prices costs 3 credits for the whole league, however many teams you choose. With a day or more until the next game, prices are read only every 12 hours.",
+        "data": { "teams": "Teams", "interval": "Read prices" },
+        "data_description": {
+          "teams": "Teams with a listed game are shown. You can also type a full team name.",
+          "interval": "The credits show about the most that one league uses in a month."
+        }
+      },
+      "reauth_confirm": {
+        "title": "New key needed",
+        "description": "ParlayAPI no longer accepts the stored key. Copy a new one from your dashboard, or [get a free one]({signup_url}).",
+        "data": { "api_key": "API key" },
+        "data_description": { "api_key": "The new key is used for every league that had the old one." }
+      }
+    },
+    "error": {
+      "invalid_auth": "ParlayAPI did not accept this key.",
+      "cannot_connect": "ParlayAPI could not be reached. Try again in a moment.",
+      "no_teams": "Choose at least one team.",
+      "ambiguous_team": "A typed name fits more than one team. Type the full name."
+    },
+    "abort": {
+      "already_configured": "This league is already set up. Change its teams in the options.",
+      "cannot_connect": "ParlayAPI could not be reached. Try again in a moment.",
+      "reauth_successful": "The new key is in use."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "{league}: your teams",
+        "description": "One update of the prices costs 3 credits for the whole league, however many teams you choose. With a day or more until the next game, prices are read only every 12 hours.",
+        "data": { "teams": "Teams", "interval": "Read prices" },
+        "data_description": {
+          "teams": "Teams with a listed game are shown. You can also type a full team name.",
+          "interval": "The credits show about the most that one league uses in a month."
+        }
+      }
+    },
+    "error": {
+      "no_teams": "Choose at least one team.",
+      "ambiguous_team": "A typed name fits more than one team. Type the full name."
+    }
+  },
+  "selector": {
+    "interval": {
+      "options": {
+        "30": "Every 30 minutes (up to 4,500 credits a month)",
+        "60": "Every hour (up to 2,250)",
+        "180": "Every 3 hours (up to 750)",
+        "360": "Every 6 hours (up to 375)",
+        "720": "Every 12 hours (up to 190)"
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "next_game": { "name": "Next game" },
+      "opponent": { "name": "Opponent" },
+      "spread": { "name": "Spread" },
+      "total": { "name": "Total" },
+      "moneyline": { "name": "Best moneyline" },
+      "win_chance": { "name": "Win chance" },
+      "credits_left": { "name": "Credits left" }
+    }
+  }
+}
