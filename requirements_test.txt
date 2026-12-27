@@ -1,2 +1,4 @@
 pytest-homeassistant-custom-component==0.13.375
+# The version Home Assistant 2026.10.4 uses. The test kit does not work with newer ones.
+habluetooth==7.1.2
 ruff
