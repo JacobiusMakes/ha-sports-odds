@@ -20,10 +20,7 @@ RETRY: Final = timedelta(minutes=15)
 # A started game stays on show this long if the service still lists it.
 SHOW_AFTER_START: Final = timedelta(hours=4)
 
-SIGNUP_URL: Final = (
-    "https://parlay-api.com/signup"
-    "?utm_source=homeassistant&utm_medium=integration&utm_campaign=ha_sports_odds"
-)
+SIGNUP_URL: Final = "https://parlay-api.com/signup"
 
 LEAGUES: Final = {
     "americanfootball_nfl": "NFL",
