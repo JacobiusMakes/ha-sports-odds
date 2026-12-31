@@ -14,11 +14,11 @@
       },
       "teams": {
         "title": "{league}: your teams",
-        "description": "One update of the prices costs 3 credits for the whole league, however many teams you choose. With a day or more until the next game, prices are read only every 12 hours.",
+        "description": "Prices use US sources and American odds. Each price update costs 3 credits for the league, however many teams you choose. Leagues using the same key share one balance. More than 24 hours before the next game, prices usually refresh every 12 hours.",
         "data": { "teams": "Teams", "interval": "Read prices" },
         "data_description": {
           "teams": "Teams with a listed game are shown. You can also type a full team name.",
-          "interval": "The credits show about the most that one league uses in a month."
+          "interval": "Estimates cover one league. At full cadence for 31 days, two leagues use 1,488 credits with 3-hour updates or 744 with 6-hour updates."
         }
       },
       "reauth_confirm": {
@@ -30,12 +30,21 @@
     },
     "error": {
       "invalid_auth": "ParlayAPI did not accept this key.",
+      "check_billing": "Review your existing account at https://parlay-api.com/dashboard/billing before trying again.",
+      "insufficient_credits": "Check your shared credit balance. A league price update needs 3 credits. You can reduce how often prices refresh.",
+      "rate_limited": "Too many requests. Wait before trying again.",
+      "access_refused": "ParlayAPI refused access (403). Check your account permissions.",
       "cannot_connect": "ParlayAPI could not be reached. Try again in a moment.",
       "no_teams": "Choose at least one team.",
       "ambiguous_team": "A typed name fits more than one team. Type the full name."
     },
     "abort": {
+      "invalid_auth": "ParlayAPI did not accept this key.",
       "already_configured": "This league is already set up. Change its teams in the options.",
+      "check_billing": "Review your existing account at https://parlay-api.com/dashboard/billing before trying again.",
+      "insufficient_credits": "Check your shared credit balance. A league price update needs 3 credits. You can reduce how often prices refresh.",
+      "rate_limited": "Too many requests. Wait before trying again.",
+      "access_refused": "ParlayAPI refused access (403). Check your account permissions.",
       "cannot_connect": "ParlayAPI could not be reached. Try again in a moment.",
       "reauth_successful": "The new key is in use."
     }
@@ -44,11 +53,11 @@
     "step": {
       "init": {
         "title": "{league}: your teams",
-        "description": "One update of the prices costs 3 credits for the whole league, however many teams you choose. With a day or more until the next game, prices are read only every 12 hours.",
+        "description": "Prices use US sources and American odds. Each price update costs 3 credits for the league, however many teams you choose. Leagues using the same key share one balance. More than 24 hours before the next game, prices usually refresh every 12 hours.",
         "data": { "teams": "Teams", "interval": "Read prices" },
         "data_description": {
           "teams": "Teams with a listed game are shown. You can also type a full team name.",
-          "interval": "The credits show about the most that one league uses in a month."
+          "interval": "Estimates cover one league. At full cadence for 31 days, two leagues use 1,488 credits with 3-hour updates or 744 with 6-hour updates."
         }
       }
     },
@@ -60,11 +69,11 @@
   "selector": {
     "interval": {
       "options": {
-        "30": "Every 30 minutes (up to 4,500 credits a month)",
-        "60": "Every hour (up to 2,250)",
-        "180": "Every 3 hours (up to 750)",
-        "360": "Every 6 hours (up to 375)",
-        "720": "Every 12 hours (up to 190)"
+        "30": "Every 30 minutes (about 4,500 credits a month)",
+        "60": "Every hour (about 2,250)",
+        "180": "Every 3 hours (about 750)",
+        "360": "Every 6 hours (about 375)",
+        "720": "Every 12 hours (about 190)"
       }
     }
   },
