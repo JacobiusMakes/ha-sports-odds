@@ -10,32 +10,41 @@
       "league": {
         "title": "Choose a league",
         "data": { "sport": "League" },
-        "data_description": { "sport": "Add the integration again for another league. The key is asked for only once." }
+        "data_description": { "sport": "Add the integration again for another league. Setup tries your stored key first." }
       },
       "teams": {
         "title": "{league}: your teams",
-        "description": "One update of the prices costs 3 credits for the whole league, however many teams you choose. With a day or more until the next game, prices are read only every 12 hours.",
+        "description": "Prices use US sources and American odds. Each price update costs 3 credits for the league, however many teams you choose. Leagues using the same key share one balance. More than 24 hours before the next game, prices usually refresh every 12 hours.",
         "data": { "teams": "Teams", "interval": "Read prices" },
         "data_description": {
           "teams": "Teams with a listed game are shown. You can also type a full team name.",
-          "interval": "The credits show about the most that one league uses in a month."
+          "interval": "Estimates cover one league. At full cadence for 31 days, two leagues use 1,488 credits with 3-hour updates or 744 with 6-hour updates."
         }
       },
       "reauth_confirm": {
         "title": "New key needed",
-        "description": "ParlayAPI no longer accepts the stored key. Copy a new one from your dashboard, or [get a free one]({signup_url}).",
+        "description": "ParlayAPI no longer accepts the stored key. Enter a valid key for your existing account. Check your private key storage or manage keys in your dashboard. Only [sign up]({signup_url}) if you need a separate account.",
         "data": { "api_key": "API key" },
         "data_description": { "api_key": "The new key is used for every league that had the old one." }
       }
     },
     "error": {
       "invalid_auth": "ParlayAPI did not accept this key.",
+      "check_billing": "Sign in to your existing ParlayAPI dashboard and review Billing before trying again.",
+      "insufficient_credits": "Check your shared credit balance. A league price update needs 3 credits. You can reduce how often prices refresh.",
+      "rate_limited": "Too many requests. Wait before trying again.",
+      "access_refused": "ParlayAPI refused access (403). Check your account permissions.",
       "cannot_connect": "ParlayAPI could not be reached. Try again in a moment.",
       "no_teams": "Choose at least one team.",
       "ambiguous_team": "A typed name fits more than one team. Type the full name."
     },
     "abort": {
+      "invalid_auth": "ParlayAPI did not accept this key.",
       "already_configured": "This league is already set up. Change its teams in the options.",
+      "check_billing": "Sign in to your existing ParlayAPI dashboard and review Billing before trying again.",
+      "insufficient_credits": "Check your shared credit balance. A league price update needs 3 credits. You can reduce how often prices refresh.",
+      "rate_limited": "Too many requests. Wait before trying again.",
+      "access_refused": "ParlayAPI refused access (403). Check your account permissions.",
       "cannot_connect": "ParlayAPI could not be reached. Try again in a moment.",
       "reauth_successful": "The new key is in use."
     }
@@ -44,11 +53,11 @@
     "step": {
       "init": {
         "title": "{league}: your teams",
-        "description": "One update of the prices costs 3 credits for the whole league, however many teams you choose. With a day or more until the next game, prices are read only every 12 hours.",
+        "description": "Prices use US sources and American odds. Each price update costs 3 credits for the league, however many teams you choose. Leagues using the same key share one balance. More than 24 hours before the next game, prices usually refresh every 12 hours.",
         "data": { "teams": "Teams", "interval": "Read prices" },
         "data_description": {
           "teams": "Teams with a listed game are shown. You can also type a full team name.",
-          "interval": "The credits show about the most that one league uses in a month."
+          "interval": "Estimates cover one league. At full cadence for 31 days, two leagues use 1,488 credits with 3-hour updates or 744 with 6-hour updates."
         }
       }
     },
@@ -60,11 +69,11 @@
   "selector": {
     "interval": {
       "options": {
-        "30": "Every 30 minutes (up to 4,500 credits a month)",
-        "60": "Every hour (up to 2,250)",
-        "180": "Every 3 hours (up to 750)",
-        "360": "Every 6 hours (up to 375)",
-        "720": "Every 12 hours (up to 190)"
+        "30": "Every 30 minutes (about 4,500 credits a month)",
+        "60": "Every hour (about 2,250)",
+        "180": "Every 3 hours (about 750)",
+        "360": "Every 6 hours (about 375)",
+        "720": "Every 12 hours (about 190)"
       }
     }
   },

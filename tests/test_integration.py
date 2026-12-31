@@ -295,6 +295,12 @@ async def test_a_new_key_is_used_for_every_league(hass, web, freezer):
         if f["context"]["source"] == SOURCE_REAUTH
     ]
     assert flows and flows[0]["step_id"] == "reauth_confirm"
+    web.answer(usage={"status": 429})
+    blocked = await hass.config_entries.flow.async_configure(
+        flows[0]["flow_id"], {"api_key": "unverified"}
+    )
+    assert blocked["errors"] == {"base": "rate_limited"}
+    assert first.data["api_key"] == second.data["api_key"] == KEY
     web.answer()
     with patch.object(hass.config_entries, "async_schedule_reload") as reload:
         done = await hass.config_entries.flow.async_configure(
@@ -326,3 +332,29 @@ async def test_options_change_the_teams(hass, web):
     entities = er.async_entries_for_config_entry(er.async_get(hass), entry.entry_id)
     assert len(entities) == 7
     assert entry.runtime_data.update_interval == timedelta(hours=1)
+
+
+@pytest.mark.parametrize(
+    "status,detail,reason",
+    [
+        (402, {}, "check_billing"),
+        (403, {"error": "OUT_OF_USAGE_CREDITS", "payment_failed": True}, "check_billing"),
+        (403, {"error": "OUT_OF_USAGE_CREDITS"}, "insufficient_credits"),
+        (403, {"error": "OTHER"}, "access_refused"),
+        (429, {}, "rate_limited"),
+    ],
+)
+async def test_refused_setup_does_not_replace_a_shared_key(hass, web, status, detail, reason):
+    web.answer(usage={"status": status, "json": {"detail": detail}})
+    flows = hass.config_entries.flow
+    flow = await flows.async_init(DOMAIN, context={"source": SOURCE_USER})
+    result = await flows.async_configure(flow["flow_id"], {"api_key": KEY})
+    assert result["errors"] == {"base": reason}
+    flows.async_abort(flow["flow_id"])
+    first = entry_for(hass)
+    result = await flows.async_init(DOMAIN, context={"source": SOURCE_USER})
+    assert result["type"] is FlowResultType.ABORT
+    assert result["reason"] == reason
+    assert first.data["api_key"] == KEY
+    assert asked(web, "usage") == 2
+    assert asked(web, "odds") == 0

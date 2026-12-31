@@ -25,7 +25,7 @@ from homeassistant.helpers.selector import (
     TextSelectorType,
 )
 
-from .api import ApiError, KeyRejected, LimitReached, ParlayApi
+from .api import ApiError, ParlayApi
 from .const import (
     CONF_INTERVAL,
     CONF_SPORT,
@@ -119,12 +119,8 @@ class SportsOddsConfigFlow(ConfigFlow, domain=DOMAIN):
             return "invalid_auth"
         try:
             await self._api(key).credits()
-        except KeyRejected:
-            return "invalid_auth"
-        except LimitReached:
-            return None
-        except ApiError:
-            return "cannot_connect"
+        except ApiError as err:
+            return err.reason
         return None
 
     async def async_step_user(self, user_input: dict[str, Any] | None = None) -> ConfigFlowResult:
@@ -132,8 +128,11 @@ class SportsOddsConfigFlow(ConfigFlow, domain=DOMAIN):
         errors: dict[str, str] = {}
         if user_input is None and (entries := self._async_current_entries()):
             self._key = entries[0].data[CONF_API_KEY]
-            if await self._key_error(self._key) != "invalid_auth":
+            error = await self._key_error(self._key)
+            if error in (None, "cannot_connect"):
                 return await self.async_step_league()
+            if error != "invalid_auth":
+                return self.async_abort(reason=error)
         if user_input is not None:
             key = user_input[CONF_API_KEY].strip()
             if error := await self._key_error(key):
@@ -162,8 +161,8 @@ class SportsOddsConfigFlow(ConfigFlow, domain=DOMAIN):
         errors: dict[str, str] = {}
         try:
             names = await team_names(self._api(self._key), self._sport)
-        except ApiError:
-            return self.async_abort(reason="cannot_connect")
+        except ApiError as err:
+            return self.async_abort(reason=err.reason)
         if user_input is not None:
             teams, error = full_names(user_input[CONF_TEAMS], names)
             if error is None:
