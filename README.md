@@ -52,7 +52,7 @@ Reading the prices of one league costs 3 credits, however many teams you follow 
 
 ### NHL and Premier League on the same account
 
-The first stored key is reused when you add a league. Each league shows the same account balance. Two sensors showing 800 credits still mean 800 credits available.
+When you add a league, setup tries the first stored key. Leagues using the same key share one allowance. Each balance sensor shows its last reading. Don’t add those balances together.
 
 For 31 days with prices due every time, each league uses three credits per update. Two leagues on a six-hour schedule use 744 credits (31 × 4 × 2 × 3), within the [Free allowance of 1,000](https://parlay-api.com/signup?utm_source=homeassistant&utm_medium=readme&utm_campaign=ha_two_leagues_6h). At the default three-hour interval that becomes 1,488. [Starter includes 20,000 for $5 a month](https://parlay-api.com/signup?tier=starter&utm_source=homeassistant&utm_medium=readme&utm_campaign=ha_two_leagues_3h). The integration requests US-region prices in American format on either plan. League selection does not select a local bookmaker region.
 
@@ -138,4 +138,4 @@ For people aged 21 or over, where that is lawful. In the US, help with gambling 
 
 ## Problems
 
-Open an [issue](https://github.com/JacobiusMakes/ha-sports-odds/issues) and attach the diagnostics file of the integration. It does not contain your key.
+Open an [issue](https://github.com/JacobiusMakes/ha-sports-odds/issues) with your integration version, steps to reproduce the problem and the setup message. Keep diagnostics private. They can include your balance, chosen teams and prices.

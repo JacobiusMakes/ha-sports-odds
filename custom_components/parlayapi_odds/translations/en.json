@@ -10,7 +10,7 @@
       "league": {
         "title": "Choose a league",
         "data": { "sport": "League" },
-        "data_description": { "sport": "Add the integration again for another league. The key is asked for only once." }
+        "data_description": { "sport": "Add the integration again for another league. Setup tries your stored key first." }
       },
       "teams": {
         "title": "{league}: your teams",
@@ -23,14 +23,14 @@
       },
       "reauth_confirm": {
         "title": "New key needed",
-        "description": "ParlayAPI no longer accepts the stored key. Copy a new one from your dashboard, or [get a free one]({signup_url}).",
+        "description": "ParlayAPI no longer accepts the stored key. Enter a valid key for your existing account. Check your private key storage or manage keys in your dashboard. Only [sign up]({signup_url}) if you need a separate account.",
         "data": { "api_key": "API key" },
         "data_description": { "api_key": "The new key is used for every league that had the old one." }
       }
     },
     "error": {
       "invalid_auth": "ParlayAPI did not accept this key.",
-      "check_billing": "Review your existing account at https://parlay-api.com/dashboard/billing before trying again.",
+      "check_billing": "Sign in to your existing ParlayAPI dashboard and review Billing before trying again.",
       "insufficient_credits": "Check your shared credit balance. A league price update needs 3 credits. You can reduce how often prices refresh.",
       "rate_limited": "Too many requests. Wait before trying again.",
       "access_refused": "ParlayAPI refused access (403). Check your account permissions.",
@@ -41,7 +41,7 @@
     "abort": {
       "invalid_auth": "ParlayAPI did not accept this key.",
       "already_configured": "This league is already set up. Change its teams in the options.",
-      "check_billing": "Review your existing account at https://parlay-api.com/dashboard/billing before trying again.",
+      "check_billing": "Sign in to your existing ParlayAPI dashboard and review Billing before trying again.",
       "insufficient_credits": "Check your shared credit balance. A league price update needs 3 credits. You can reduce how often prices refresh.",
       "rate_limited": "Too many requests. Wait before trying again.",
       "access_refused": "ParlayAPI refused access (403). Check your account permissions.",
